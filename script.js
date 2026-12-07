@@ -1,0 +1,3 @@
+function toggleMenu(){const nav=document.getElementById('nav');if(nav)nav.classList.toggle('open')}
+const quiz=document.getElementById('quiz');
+if(quiz){quiz.addEventListener('submit',function(e){e.preventDefault();const answers={q1:'b',q2:'c',q3:'a',q4:'b',q5:'c'};let score=0;for(const [q,a] of Object.entries(answers)){const chosen=quiz.querySelector(`input[name="${q}"]:checked`);if(chosen&&chosen.value===a)score++}const result=document.getElementById('result');result.style.display='block';result.textContent=`Сіздің нәтижеңіз: ${score}/5. `+(score===5?'Өте жақсы! Барлық сұраққа дұрыс жауап бердіңіз.':score>=3?'Жақсы нәтиже! Тағы да қайталап көріңіз.':'Сабақтарды қайталап, қайта тапсырып көріңіз.');result.scrollIntoView({behavior:'smooth',block:'nearest'})})}
